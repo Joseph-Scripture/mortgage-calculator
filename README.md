@@ -1,3 +1,4 @@
 # mortgage-calculator
-- A web app to practice fundamentals of javascrip.
-- 
+-A responsive mobile first mortgage calculator built with html, tailwindcss and vanilla javascript. 
+
+-It features two mortgage payment options: Repayment and Interest Only.
