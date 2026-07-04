@@ -14,7 +14,7 @@
         <section class="p-8 lg:p-10">
             <div class="mb-8 flex items-center justify-between">
                 <h1 class="text-2xl font-bold text-slate-900">Mortgage Calculator</h1>
-                <button type="reset" form="mortgage-form" class="text-sm font-medium text-slate-500 underline hover:text-slate-700 cursor-pointer">Clear All</button>
+                <button  type="reset" form="mortgage-form" class=" clearBtn text-sm font-medium text-slate-500 underline hover:text-slate-700 cursor-pointer">Clear All</button>
             </div>
 
             <form id="mortgage-form" class="space-y-6">
@@ -22,25 +22,31 @@
                     <label for="amount" class="block text-sm font-medium text-slate-600">Mortgage Amount</label>
                     <div class="flex items-center overflow-hidden rounded-lg border border-slate-400 focus-within:border-[#d7da2f] transition-colors">
                         <span class="bg-[#E3F4FC] px-4 py-3 font-bold text-slate-700">£</span>
-                        <input type="text" id="amount" class="w-full px-4 py-3 outline-none font-bold text-slate-900" required>
+                        <input type="text" id="amount" class="capital w-full px-4 py-3 outline-none font-bold text-slate-900">
                     </div>
+                    <span class="capital_error text-rose-500 text-sm "></span>
+
                 </div>
 
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div class="space-y-2">
                         <label for="term" class="block text-sm font-medium text-slate-600">Mortgage Term</label>
                         <div class="flex items-center overflow-hidden rounded-lg border border-slate-400 focus-within:border-[#d7da2f] transition-colors">
-                            <input type="text" id="term" class="w-full px-4 py-3 outline-none font-bold text-slate-900" required>
+                            <input type="text" id="term" class="w-full px-4 py-3 outline-none font-bold text-slate-900">
                             <span class="bg-[#E3F4FC] px-4 py-3 font-bold text-slate-700 text-sm">years</span>
                         </div>
+                        <span class="term_error text-rose-500 text-sm "></span>
+
                     </div>
 
                     <div class="space-y-2">
                         <label for="rate" class="block text-sm font-medium text-slate-600">Interest Rate</label>
                         <div class="flex items-center overflow-hidden rounded-lg border border-slate-400 focus-within:border-[#d7da2f] transition-colors">
-                            <input type="text" id="rate" class="w-full px-4 py-3 outline-none font-bold text-slate-900" required>
+                            <input type="text" id="rate" class="w-full px-4 py-3 outline-none font-bold text-slate-900" >
                             <span class="bg-[#E3F4FC] px-4 py-3 font-bold text-slate-700 text-sm">%</span>
                         </div>
+                        <span class="rate_error text-rose-500 text-sm "></span>
+
                     </div>
                 </div>
 
@@ -59,7 +65,7 @@
                 </div>
 
                 <button type="submit" class="flex w-full items-center justify-center gap-3 rounded-full bg-[#d7da2f] px-8 py-4 font-bold text-slate-900 hover:bg-[#ebeb44] transition-colors sm:w-auto cursor-pointer">
-                    <img src="icon-calculator.svg" alt="" aria-hidden="true">
+                    <img src="images/icon-calculator.svg" alt="" aria-hidden="true">
                     Calculate Repayments
                 </button>
             </form>
@@ -74,14 +80,14 @@
             <div class="rounded-xl bg-[#081721] p-6 border-t-4 border-[#d7da2f] space-y-6">
                 <div>
                     <h3 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Your monthly repayments</h3>
-                    <span class="text-4xl sm:text-5xl font-bold text-[#d7da2f]">£1,797.74</span>
+                    <span class="monthly_payment sm:text-5xl font-bold text-[#d7da2f]"></span>
                 </div>
                 
                 <hr class="border-slate-700">
                 
                 <div>
                     <p class="text-xs tracking-wider text-slate-400 font-semibold mb-2">Total you'll repay over the term</p>
-                    <span class="text-xl font-bold text-white">£539,322.94</span>
+                    <span class="total_pay text-xl font-bold text-white"></span>
                 </div>
             </div>
         </section>
