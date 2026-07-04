@@ -71,25 +71,39 @@
             </form>
         </section>
 
-        <section class="bg-[#0E2431] p-8 lg:p-10 text-white flex flex-col justify-center md:rounded-tr-2xl md:rounded-br-2xl md:rounded-bl-[100px]">
-            <h2 class="text-2xl font-bold mb-4">Your results</h2>
-            <p class="text-slate-400 text-sm leading-relaxed mb-8">
-                Your results are shown below based on the information you provided. To adjust the results, edit the form and click “Calculate repayments” again.
-            </p>
-            
-            <div class="rounded-xl bg-[#081721] p-6 border-t-4 border-[#d7da2f] space-y-6">
+        <section id="results-panel" class="bg-[#0E2431] p-8 lg:p-10 text-white flex flex-col justify-center items-center md:rounded-tr-2xl md:rounded-br-2xl md:rounded-bl-[100px] transition-all">
+    
+            <div id="empty-state" class="flex flex-col items-center text-center max-w-sm space-y-4">
+                <img src="images/illustration-empty.svg" alt="Calculator illustration" class="w-48 h-auto mb-2">
+                <h2 class="text-2xl font-bold">Results shown here</h2>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Complete the form and click “calculate repayments” to see what your monthly repayments would be.
+                </p>
+            </div>
+
+            <div id="results-state" class="w-full hidden space-y-6">
                 <div>
-                    <h3 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Your monthly repayments</h3>
-                    <span class="monthly_payment sm:text-5xl font-bold text-[#d7da2f]"></span>
+                    <h2 class="text-2xl font-bold mb-4 text-left">Your results</h2>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                        Your results are shown below based on the information you provided. To adjust the results, edit the form and click “Calculate repayments” again.
+                    </p>
                 </div>
-                
-                <hr class="border-slate-700">
-                
-                <div>
-                    <p class="text-xs tracking-wider text-slate-400 font-semibold mb-2">Total you'll repay over the term</p>
-                    <span class="total_pay text-xl font-bold text-white"></span>
+        
+                <div class="rounded-xl bg-[#081721] p-6 border-t-4 border-[#d7da2f] space-y-6 text-left">
+                    <div>
+                        <h3 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Your monthly repayments</h3>
+                        <span class="monthly_payment text-4xl sm:text-5xl font-bold text-[#d7da2f]">£0.00</span>
+                    </div>
+            
+                    <hr class="border-slate-700">
+            
+                    <div>
+                        <p class="text-xs tracking-wider text-slate-400 font-semibold mb-2">Total you'll repay over the term</p>
+                        <span class="total_pay text-xl font-bold text-white">£0.00</span>
+                    </div>
                 </div>
             </div>
+
         </section>
 
     </main>

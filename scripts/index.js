@@ -10,6 +10,9 @@ const rateError = document.querySelector(".rate_error");
 
 const monthlyPaymentDisplay = document.querySelector(".monthly_payment");
 const totalPayDisplay = document.querySelector(".total_pay");
+const emptyStateContainer = document.getElementById('empty-state');
+const resultsStateContainer = document.getElementById('results-state');
+const resultsPanel = document.getElementById('results-panel');
 
 const currencyFormatter = new Intl.NumberFormat("en-GB", {
     style: "currency",
@@ -45,47 +48,44 @@ function validateForm() {
     return valid;
 }
 
+
 function calculateMortgage() {
-    const principal = parseFloat(amountInput.value);
-    const years = parseFloat(termInput.value);
-    const annualRate = parseFloat(rateInput.value);
+    const p = parseFloat(amountInput.value);
+    const r = parseFloat(rateInput.value) / (100 * 12);
+    const n = parseInt(termInput.value) * 12;
 
-    const monthlyRate = annualRate / 100 / 12;
-    const numberOfPayments = years * 12;
+    const checkedMortgageType = document.querySelector('input[name="mortgage_type"]:checked');
+    if (!checkedMortgageType) return;
 
-    const mortgageType = document.querySelector(
-        'input[name="mortgage_type"]:checked'
-    );
+    let calculatedMonthly = 0;
+    let calculatedTotal = 0;
 
-    let monthlyPayment;
-    let totalPayment;
+    if (checkedMortgageType.id === 'repayment') {
+        const power_computation = Math.pow(1 + r, n);
+        const numerator = p * r * power_computation;
+        const denominator = power_computation - 1;
 
-    if (mortgageType.id === "repayment") {
-        if (monthlyRate === 0) {
-            monthlyPayment = principal / numberOfPayments;
-        } else {
-            const power = (1 + monthlyRate) ** numberOfPayments;
-
-            monthlyPayment =
-                (principal * monthlyRate * power) /
-                (power - 1);
-        }
-
-        totalPayment = monthlyPayment * numberOfPayments;
-    } else {
-        // Interest Only
-        monthlyPayment = principal * monthlyRate;
-        totalPayment =
-            monthlyPayment * numberOfPayments + principal;
+        calculatedMonthly = numerator / denominator;
+        calculatedTotal = calculatedMonthly * n;
+    } else if (checkedMortgageType.id === 'interest-only') {
+        calculatedMonthly = p * r;
+        calculatedTotal = (calculatedMonthly * n) + p;
     }
 
-    monthlyPaymentDisplay.textContent =
-        currencyFormatter.format(monthlyPayment);
+    const formatter = new Intl.NumberFormat('en-GB', {
+        style: 'currency',
+        currency: 'GBP'
+    });
 
-    totalPayDisplay.textContent =
-        currencyFormatter.format(totalPayment);
+    monthlyPaymentDisplay.textContent = formatter.format(calculatedMonthly);
+    totalPayDisplay.textContent = formatter.format(calculatedTotal);
+
+    // Show results panel
+    emptyStateContainer.classList.add('hidden');
+    resultsStateContainer.classList.remove('hidden');
+    resultsPanel.classList.remove('items-center', 'justify-center');
+    resultsPanel.classList.add('justify-start');
 }
-
 form.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -94,11 +94,17 @@ form.addEventListener("submit", (event) => {
     calculateMortgage();
 });
 
-form.addEventListener("reset", () => {
-    amountError.textContent = "";
-    termError.textContent = "";
-    rateError.textContent = "";
+form.addEventListener('reset', () => {
+    termError.textContent = '';
+    rateError.textContent = '';
+    amountError.textContent = '';
+    monthlyPaymentDisplay.textContent = '';
+    totalPayDisplay.textContent = '';
 
-    monthlyPaymentDisplay.textContent = "";
-    totalPayDisplay.textContent = "";
+    resultsStateContainer.classList.add('hidden');
+    emptyStateContainer.classList.remove('hidden');
+    
+    resultsPanel.classList.add('items-center', 'justify-center');
+    resultsPanel.classList.remove('justify-start');
 });
+
